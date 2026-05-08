@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import PageRenderer from '../components/PageRenderer.astro';
+
+const pages = await getCollection('pages');
+const home = pages.find((p) => p.slug === 'home');
+
+if (!home) {
+  return new Response('Home page not found', { status: 404 });
+}
+
+const { Content } = await home.render();
+---
+
+<PageRenderer
+  page={home}
+  Content={Content}
+  defaultSections={["hero", "content", "services", "testimonials"]}
+/>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  Content: any;
+  variant?: "default" | "home";
+}
+
+const { Content, variant = "default" } = Astro.props;
+const isHome = variant === "home";
+const containerClasses = isHome ? "container-wide py-16" : "container-wide py-12";
+const articleClasses = isHome
+  ? "prose prose-lg max-w-none mb-20"
+  : "prose prose-lg max-w-none";
+---
+
+<div class={containerClasses}>
+  <article class={articleClasses}>
+    <Content />
+  </article>
+</div>

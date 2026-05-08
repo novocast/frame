@@ -1,0 +1,40 @@
+---
+interface Props {
+  heading?: string;
+  subheading?: string;
+  ctaLabel?: string;
+  ctaLink?: string;
+  variant?: "default" | "home";
+}
+
+const {
+  heading,
+  subheading,
+  ctaLabel,
+  ctaLink,
+  variant = "default",
+} = Astro.props;
+
+if (!heading) {
+  return null;
+}
+
+const isHome = variant === "home";
+const sectionClasses = isHome
+  ? "bg-gradient-to-r from-blue-600 to-blue-800 text-white py-32"
+  : "bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20";
+const headingClasses = isHome ? "text-6xl font-bold mb-4" : "text-5xl font-bold mb-4";
+const subheadingClasses = isHome ? "text-2xl text-blue-100 mb-8" : "text-xl text-blue-100 mb-8";
+---
+
+<section class={sectionClasses}>
+  <div class="container-wide text-center">
+    <h1 class={headingClasses}>{heading}</h1>
+    {subheading && <p class={subheadingClasses}>{subheading}</p>}
+    {ctaLabel && ctaLink && (
+      <a href={ctaLink} class="btn-primary inline-block">
+        {ctaLabel}
+      </a>
+    )}
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import ContentSection from "./sections/ContentSection.astro";
+import HeroSection from "./sections/HeroSection.astro";
+import ServicesGridSection from "./sections/ServicesGridSection.astro";
+import TestimonialsGridSection from "./sections/TestimonialsGridSection.astro";
+
+type PageSection = "hero" | "content" | "services" | "testimonials";
+
+interface Props {
+  page: CollectionEntry<"pages">;
+  Content: any;
+  defaultSections?: PageSection[];
+}
+
+const { page, Content, defaultSections = ["hero", "content"] } = Astro.props;
+
+const sections = page.data.sections?.length ? page.data.sections : defaultSections;
+const needsServices = sections.includes("services");
+const needsTestimonials = sections.includes("testimonials");
+
+const services = needsServices
+  ? (await getCollection("services")).sort((a, b) => (a.data.order || 0) - (b.data.order || 0))
+  : [];
+
+const testimonials = needsTestimonials ? await getCollection("testimonials") : [];
+
+const isHome = page.slug === "home";
+const pageLayout = page.data.pageLayout || (isHome ? "landing" : "default");
+const heroVariant = pageLayout === "landing" ? "home" : "default";
+const contentVariant = pageLayout === "landing" ? "home" : "default";
+---
+
+<Base
+  title={page.data.title}
+  description={page.data.description}
+  seoTitle={page.data.seoTitle}
+  seoDescription={page.data.seoDescription}
+>
+  {sections.map((section) => (
+    <>
+      {section === "hero" && (
+        <HeroSection
+          heading={page.data.heroHeading}
+          subheading={page.data.heroSubheading}
+          ctaLabel={page.data.ctaLabel}
+          ctaLink={page.data.ctaLink}
+          variant={heroVariant}
+        />
+      )}
+      {section === "content" && <ContentSection Content={Content} variant={contentVariant} />}
+      {section === "services" && <ServicesGridSection services={services} />}
+      {section === "testimonials" && <TestimonialsGridSection testimonials={testimonials} />}
+    </>
+  ))}
+</Base>

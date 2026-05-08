@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  testimonials: CollectionEntry<"testimonials">[];
+}
+
+const { testimonials } = Astro.props;
+
+if (!testimonials.length) {
+  return null;
+}
+---
+
+<section class="py-16">
+  <div class="container-wide">
+    <h2 class="text-4xl font-bold mb-12 text-center">What Clients Say</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {testimonials.map((testimonial) => (
+        <div class="border-l-4 border-blue-600 pl-6 py-4">
+          <p class="text-gray-700 italic mb-4">"{testimonial.body}"</p>
+          <p class="font-bold">{testimonial.data.author}</p>
+          {testimonial.data.role && <p class="text-gray-600 text-sm">{testimonial.data.role}</p>}
+          {testimonial.data.company && (
+            <p class="text-gray-600 text-sm">{testimonial.data.company}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
